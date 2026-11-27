@@ -140,6 +140,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:col
 .policy h3{margin-top:14px}
 .policy ul{padding-left:20px;display:grid;gap:4px}
 .policy a{color:var(--gold)}
+.notice{margin-top:18px;padding:12px 14px;border-radius:12px;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);font-size:.95rem;max-width:52ch}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .mail code{font:500 .95rem/1 var(--f-mono);padding:11px 13px;border-radius:10px;background:var(--bg);border:1px solid var(--line);user-select:all;overflow-wrap:anywhere}
@@ -208,6 +209,7 @@ const UI={
  copy:{cs:'Zkopírovat',en:'Copy'}, copied:{cs:'Zkopírováno',en:'Copied'}, selected:{cs:'Označeno, stiskněte Ctrl+C',en:'Selected, press Ctrl+C'},
  aboutH:{cs:'Kdo za hrami stojí',en:'Who makes the games'},
  aboutP:{cs:'Bobandy Dachshund Softies jsou nezávislí vývojáři. Hry děláme sami, od nápadu po vydání.',en:'Bobandy Dachshund Softies are independent developers. We make our games ourselves, from the first idea to release.'},
+ adsNotice:{cs:'<b>Reklamy dočasně nefungují.</b> Reklamy s odměnou se v Darkstepu teď nenačítají, takže bonusy za reklamu nejsou dostupné. Na nápravě pracujeme s AdMobem.',en:'<b>Ads are temporarily unavailable.</b> Rewarded ads in Darkstep are not loading right now, so ad bonuses are unavailable. We are working with AdMob on a fix.'},
  husband:{cs:'Manžel',en:'Husband'}, husbandP:{cs:'Vyvíjí hry a rozšiřuje svět The Ebon Threads o další díla.',en:'Works on games and expands the universe of The Ebon Threads with other works.'},
  contactE:{cs:'Kontakt',en:'Contact'}, contactH:{cs:'Napište nám',en:'Write to us'},
  contactP:{cs:'Chyba ve hře, nápad nebo zájem o testování. Odpovídáme sami, takže to může chvíli trvat.',en:'A bug, an idea or interest in testing. We answer ourselves, so it may take a little while.'},
@@ -250,6 +252,7 @@ const PROJ={
 const ROUTES={darkstep:'darkstep','warring-kingdoms':'wk','idle-kingdoms':'idle'};
 const SLUG=Object.fromEntries(Object.entries(ROUTES).map(([s,k])=>[k,s]));
 const NEWS=[
+ {d:'2026-11-27',p:'darkstep',t:{cs:'Reklamy v Darkstepu dočasně nefungují',en:'Darkstep ads temporarily unavailable'},x:{cs:'Reklamy s odměnou se v Darkstepu teď nenačítají, takže bonusy za reklamu nejsou dostupné. Na nápravě pracujeme s AdMobem a dáme vědět, jakmile vše poběží.',en:'Rewarded ads in Darkstep are not loading right now, so ad bonuses are unavailable. We are working with AdMob on a fix and will let you know once everything works.'}},
  {d:'2026-11-27',p:'idle',t:{cs:'Idle Kingdoms 0.7.4: talenty za prestiž',en:'Idle Kingdoms 0.7.4: talents for prestige'},x:{cs:'Za každý delší běh získáte talentový bod. Esence odemyká další stupně stromů, ve druhém stupni čeká kouzlo a talenty jde kdykoli resetovat. Poddaní jsou teď vidět při práci: farmáři na polích, kameníci v lomu, rytíři na cestě.',en:'Every longer run earns a talent point. Essence unlocks further tiers of the trees, tier two holds a spell, and talents can be reset at any time. Your subjects are now shown at work: farmers in the fields, masons at the quarry, knights on the road.'}},
  {d:'2026-11-27',p:'idle',t:{cs:'Idle Kingdoms 0.7.2: Lom a Dar poddaných',en:'Idle Kingdoms 0.7.2: the Quarry and Gift of the Subjects'},x:{cs:'Nová budova Lom v pěti vzhledech dává Severu a Popelavým kámen za klepnutí, ostatním +6 % kamene. Dobrovolná reklama Dar poddaných přidá 30 sekund produkce, nejvýš jednou za 15 minut.',en:'The new Quarry building comes in five looks and gives the North and the Ashen stone per tap, everyone else +6% stone. The optional Gift of the Subjects ad adds 30 seconds of production, at most once every 15 minutes.'}},
  {d:'2026-11-26',p:'idle',t:{cs:'Idle Kingdoms 0.7.1',en:'Idle Kingdoms 0.7.1'},x:{cs:'Gravemoor samo klepne za každého nemrtvého, ne až po stovkách. Texty se vejdou do tlačítek a trvalé bonusy frakcí mají vlastní ukazatele.',en:'Gravemoor now taps once for every undead, not per hundred. Texts fit their buttons, and permanent faction bonuses have their own indicators.'}},
@@ -303,7 +306,7 @@ function project(k){const p=PROJ[k];const news=NEWS.filter(n=>n.p===k);
  return `
 <div class="wrap crumbs"><a href="#uvod">${U('home')}</a> / <a href="#projekty">${U('projects')}</a> / ${short(k)}</div>
 <div class="wrap p-hero"><div><span class="eyebrow">${p.saga?'The Ebon Threads · ':''}${T(p.genre)}</span><h1>${nm(k)}</h1><p class="tagline">${T(p.tagline)}</p>
-${p.play?`<div class="badges">${btn}</div>`:''}<p class="status" style="margin-top:16px"><b style="background:${p.color}"></b>${T(p.status)}</p></div>${ART[p.hero||p.art]}</div>
+${p.play?`<div class="badges">${btn}</div>`:''}<p class="status" style="margin-top:16px"><b style="background:${p.color}"></b>${T(p.status)}</p>${k==='darkstep'?`<p class="notice">${U('adsNotice')}</p>`:''}</div>${ART[p.hero||p.art]}</div>
 <section style="padding-top:8px"><div class="wrap p-cols"><div class="p-text"><h2>${U(p.game?'aboutGame':'aboutApp')}</h2>${T(p.text).map(t=>`<p>${t}</p>`).join('')}
 <ul class="feats">${T(p.feats).map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>
 <aside style="display:grid;gap:16px"><dl class="facts">${T(p.facts).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
