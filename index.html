@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bobandy Dachshund Softies (BDS): mobilní hry ze světa The Ebon Threads. Darkstep, Warring Kingdoms, Idle Kingdoms.">
+<link rel="icon" href="img/icon.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>BDSofties</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: web studia. Hlavní stránka = novinky + dlaždice projektů; každý projekt má vlastní podstránku (#darkstep …). Tmavý svět ságy, zlatá nit jako akcent. */
+:root{
+  --bg:#100E16; --surface:#1A1723; --raise:#242031; --ink:#EFE8DA; --muted:#A79FB6; --line:#332D42;
+  --gold:#E8B04A; --ember:#F0604F; --mana:#6F9DFF; --anima:#58C99A; --essence:#B79CF5;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#F4EFE4; --surface:#FFFBF3; --raise:#EAE3D4; --ink:#1C1724; --muted:#615873; --line:#DDD3C1;
+  --gold:#A8730F; --ember:#C8402F; --mana:#3B63D6; --anima:#1E8C63; --essence:#7555C9; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#F4EFE4; --surface:#FFFBF3; --raise:#EAE3D4; --ink:#1C1724; --muted:#615873; --line:#DDD3C1;
+  --gold:#A8730F; --ember:#C8402F; --mana:#3B63D6; --anima:#1E8C63; --essence:#7555C9; color-scheme:light}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}
+a{color:inherit}
+ul{margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.eyebrow{font:500 .74rem/1.2 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--muted)}
+.ph{font-family:var(--f-mono);font-size:.82em;border:1px dashed var(--gold);color:var(--gold);padding:1px 6px;border-radius:5px}
+section{padding-block:clamp(40px,6vw,72px)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.15rem/1 var(--f-display);text-decoration:none}
+.logo svg{width:30px;height:30px;flex:none}
+.nav ul{display:flex;gap:2px;list-style:none;padding:0;flex-wrap:wrap}
+.nav ul a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500;font-size:.95rem;color:var(--muted)}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--ink);background:var(--raise)}
+@media (max-width:560px){.nav ul li.opt{display:none}}
+.nav ul li{display:flex;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:6px}
+.lang button{font:700 .75rem/1 var(--f-mono);padding:8px 9px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--bg)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:12px;font:600 1rem/1 var(--f-body);text-decoration:none;border:2px solid var(--gold);background:var(--gold);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn svg{width:18px;height:18px}
+
+/* home intro */
+.intro{padding-block:clamp(32px,5vw,56px) 8px}
+.intro h1{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800;letter-spacing:-.03em;margin-block:12px 14px;max-width:18ch}
+.intro h1 span{color:var(--gold)}
+.intro p{max-width:60ch;font-size:1.08rem}
+
+/* project tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .15s,border-color .15s;min-width:0}
+.tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tile .art{aspect-ratio:16/10}
+.tile-body{padding:14px 16px 16px;display:grid;gap:4px}
+.tile-body b{font:800 1.1rem/1.15 var(--f-display)}
+.tile-body span{font:500 .72rem/1.3 var(--f-mono);color:var(--muted)}
+.art{display:block;width:100%;max-width:100%;height:auto;background:#15121D}
+.art.pic{display:grid;place-items:center;overflow:hidden;aspect-ratio:16/10;height:auto}
+.art.pic img.cover{width:100%;height:100%;object-fit:contain}
+.art.pic img.crop{width:100%;height:100%;object-fit:cover}
+.shot.img{border:1px solid var(--line);padding:0;overflow:hidden;display:block}
+.shot.img img{width:100%;height:100%;object-fit:cover;display:block}
+.art.pic img.icon{width:44%;max-width:200px;height:auto}
+.theme-btn{display:grid;place-items:center;width:34px;height:34px;margin-left:6px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+.theme-btn svg{width:18px;height:18px}
+
+/* news */
+.news{display:grid;gap:14px}
+.post{display:grid;grid-template-columns:7.5em 1fr;gap:20px;padding:20px 22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;min-width:0}
+.post time{font:500 .8rem/1.4 var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.post-main{display:grid;gap:8px;min-width:0}
+.post-main p{color:var(--muted)}
+.chip{justify-self:start;display:inline-flex;align-items:center;gap:7px;font:500 .72rem/1 var(--f-mono);padding:6px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chip i{width:8px;height:8px;border-radius:2px;transform:rotate(45deg)}
+.chip:hover{border-color:var(--gold)}
+.more{font-weight:600;color:var(--gold);text-decoration:none;justify-self:start}
+.more:hover{text-decoration:underline}
+@media (max-width:600px){.post{grid-template-columns:1fr;gap:8px}}
+.home-cols{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start}
+.side{display:grid;gap:16px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:10px}
+.box p{color:var(--muted);font-size:.95rem}
+@media (max-width:900px){.home-cols{grid-template-columns:1fr}.side{position:static}}
+
+/* project page */
+.crumbs{padding-top:24px;font-size:.92rem}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--ink)}
+.p-hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-block:24px 40px}
+.p-hero .art{border-radius:20px;border:1px solid var(--line)}
+.p-hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-.035em;margin-block:10px 14px}
+.p-hero .tagline{font-size:1.15rem;color:var(--muted);max-width:46ch;margin-bottom:22px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;font:500 .8rem/1.3 var(--f-mono);color:var(--muted)}
+.status b{width:8px;height:8px;border-radius:50%;flex:none}
+@media (max-width:820px){.p-hero{grid-template-columns:1fr}}
+.p-cols{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start}
+.p-text{display:grid;gap:16px;max-width:65ch}
+.p-text p{color:var(--muted)}
+.feats{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.feats li{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:grid;gap:4px}
+.feats b{font-family:var(--f-display)}
+.feats span{color:var(--muted);font-size:.93rem;line-height:1.5}
+@media (max-width:560px){.feats{grid-template-columns:1fr}}
+.facts{margin:0;display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.facts div{display:grid;grid-template-columns:7em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts dt{font:500 .78rem/1.5 var(--f-mono);color:var(--muted)}
+.facts dd{margin:0;font-size:.95rem}
+@media (max-width:900px){.p-cols{grid-template-columns:1fr}}
+.shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
+.shot{flex:none;width:150px;aspect-ratio:9/19;border-radius:18px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;font:500 .72rem/1.4 var(--f-mono);color:var(--muted);padding:10px}
+.shot{width:200px}
+.shots.wide .shot{width:min(400px,80vw);aspect-ratio:16/9}
+
+/* about + contact */
+.policy{max-width:70ch;display:grid;gap:14px}
+.policy h3{margin-top:14px}
+.policy ul{padding-left:20px;display:grid;gap:4px}
+.policy a{color:var(--gold)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mail code{font:500 .95rem/1 var(--f-mono);padding:11px 13px;border-radius:10px;background:var(--bg);border:1px solid var(--line);user-select:all;overflow-wrap:anywhere}
+.mail button{font:600 .88rem/1 var(--f-body);padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+@media (max-width:820px){.about{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding-block:28px;margin-top:40px;color:var(--muted);font-size:.88rem}
+.foot{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap}
+.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#uvod" aria-label="BDSofties, hlavní stránka">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="6" fill="var(--raise)"/><path d="M6 20 C11 8, 19 24, 24 10" stroke="var(--gold)" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="24" cy="10" r="2.4" fill="var(--gold)"/></svg>
+      BDSofties
+    </a>
+    <nav aria-label="Hlavní menu"><ul id="menu">
+      <li><a href="#uvod" data-r="uvod">Novinky</a></li>
+      <li><a href="#projekty" data-r="projekty">Hry a aplikace</a></li>
+      <li class="opt"><a href="#o-nas" data-r="o-nas">O nás</a></li>
+      <li><div class="lang" role="group" aria-label="Jazyk / Language"><button type="button" data-lang="cs">CZ</button><button type="button" data-lang="en">EN</button></div></li>
+      <li><button type="button" class="theme-btn" id="theme" aria-label="Tmavý / světlý režim"></button></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap foot">
+    <span id="foot-copy"></span>
+    <nav aria-label="Footer"><a href="#o-nas" id="foot-contact"></a><a href="#soukromi" id="foot-privacy"></a></nav>
+  </div>
+</footer>
+
+<script>
+const ART={
+darkstep:`<div class="art pic"><img class="crop" style="object-position:50% 42%" src="shots/darkstep_02_run.webp" alt=""></div>`,
+dsHero:`<div class="art pic" style="background:#2B1A44"><img class="cover" src="img/ds_feature.png" alt=""></div>`,
+wk:`<div class="art pic"><img class="crop" src="shots/warring-kingdoms-02-adventure-map.webp" alt=""></div>`,
+idle:`<div class="art pic"><img class="crop" style="object-position:50% 0" src="shots/idle-01-kingdom-home.webp" alt=""></div>`,
+};
+const EMAIL='bdsofties@gmail.com';
+/* Each text is {cs,en}. T() picks the current language. */
+const UI={
+ news:{cs:'Novinky',en:'News'}, projects:{cs:'Hry',en:'Games'}, about:{cs:'O nás',en:'About us'},
+ home:{cs:'Úvod',en:'Home'}, allProjects:{cs:'Všechny hry →',en:'All games →'},
+ heroH:{cs:'Hry ze světa <span>The Ebon Threads</span>',en:'Games from the world of <span>The Ebon Threads</span>'},
+ heroP:{cs:'Kapesní dungeon, tahová strategie a budování říše. Jeden svět, tři mobilní hry. Hry pro počítače plánujeme jako další krok.',en:'A pocket dungeon, a turn-based strategy game and a kingdom builder. One world, three mobile games. PC games are our next step.'},
+ testE:{cs:'Zapojte se',en:'Get involved'}, testH:{cs:'Nápady a zpětná vazba',en:'Ideas and feedback'},
+ testP:{cs:'Hrajete Darkstep nebo se těšíte na další hry? Napište nám, co vás baví a co ne.',en:'Playing Darkstep or looking forward to our next games? Tell us what you like and what you don\'t.'},
+ sagaE:{cs:'Sága',en:'The saga'}, sagaP:{cs:'Arenden, Popelaví, Severní království a Gravemoor. Jeden svět, tři hry: dungeon, strategie a budování říše.',en:'Arenden, the Ashen, the Northern Kingdom and Gravemoor. One world, three games: a dungeon, a strategy game and a kingdom builder.'},
+ sagaGames:{cs:'Hry ze ságy The Ebon Threads',en:'Games from The Ebon Threads saga'}, apps:{cs:'Aplikace',en:'Apps'},
+ moreGame:{cs:'Více o hře',en:'More about'}, moreApp:{cs:'Více o aplikaci',en:'More about'},
+ aboutGame:{cs:'O hře',en:'About the game'}, aboutApp:{cs:'O aplikaci',en:'About the app'},
+ playNow:{cs:'Stáhnout na Google Play',en:'Get it on Google Play'}, playSoon:{cs:'Zatím ve vývoji',en:'Still in development'},
+ linkTodo:{cs:'odkaz na hru doplnit',en:'add store link'},
+ shots:{cs:'Obrázky',en:'Screenshots'}, shot:{cs:'Snímek obrazovky',en:'Screenshot'}, newsFor:{cs:'Novinky',en:'News'},
+ privacy:{cs:'Zásady ochrany osobních údajů',en:'Privacy policy'}, bug:{cs:'Chyba nebo nápad? Napište nám.',en:'Found a bug or have an idea? Write to us.'},
+ copy:{cs:'Zkopírovat',en:'Copy'}, copied:{cs:'Zkopírováno',en:'Copied'}, selected:{cs:'Označeno, stiskněte Ctrl+C',en:'Selected, press Ctrl+C'},
+ aboutH:{cs:'Kdo za hrami stojí',en:'Who makes the games'},
+ aboutP:{cs:'Bobandy Dachshund Softies jsou nezávislí vývojáři. Hry děláme sami, od nápadu po vydání.',en:'Bobandy Dachshund Softies are independent developers. We make our games ourselves, from the first idea to release.'},
+ husband:{cs:'Manžel',en:'Husband'}, husbandP:{cs:'Vyvíjí hry a rozšiřuje svět The Ebon Threads o další díla.',en:'Works on games and expands the universe of The Ebon Threads with other works.'},
+ contactE:{cs:'Kontakt',en:'Contact'}, contactH:{cs:'Napište nám',en:'Write to us'},
+ contactP:{cs:'Chyba ve hře, nápad nebo zájem o testování. Odpovídáme sami, takže to může chvíli trvat.',en:'A bug, an idea or interest in testing. We answer ourselves, so it may take a little while.'},
+ privP:{cs:'Sem patří zásady pro každou hru a aplikaci. Google Play vyžaduje jejich veřejnou adresu.',en:'The privacy policy for each game and app goes here. Google Play requires a public address for it.'},
+ textTodo:{cs:'text doplnit',en:'add text'},
+ copyright:{cs:'© 2026 Bobandy Dachshund Softies (BDS) · nezávislí vývojáři',en:'© 2026 Bobandy Dachshund Softies (BDS) · independent developers'}
+};
+const PROJ={
+ darkstep:{name:'Darkstep',game:true,color:'var(--gold)',art:'darkstep',hero:'dsHero',saga:true,gallery:['darkstep_01_menu','darkstep_02_run','darkstep_03_boss','darkstep_04_perk_choice'],play:'https://play.google.com/store/apps/details?id=com.bobandysofties.darkstep',shots:'tall',
+  genre:{cs:'Roguelite · karty · Android',en:'Roguelite · cards · Android'},
+  tagline:{cs:'Kapesní karetní dungeon: táhni, bojuj, sbírej poklady a jdi stále hlouběji.',en:'A pocket dungeon of cards: swipe, fight, loot and dig ever deeper.'},
+  status:{cs:'Vydáno na Google Play · 25. 11. 2026',en:'Out now on Google Play · 25 Nov 2026'},
+  text:{cs:['Tvoje síla je tvůj život. Každý krok něco stojí.','Darkstep je krátký roguelite na mřížce 5×5 karet. Táhni prstem a karta, na kterou vstoupíš, se ti stane: nepřítel ti vezme tolik CR, kolik ukazuje, lektvar tě vyléčí a truhla může skrývat poklad… nebo mimika.'],
+        en:['Your strength is your life. Every step costs something.','Darkstep is a bite-sized roguelite played on a 5×5 grid of cards. Swipe to move, and the card you step on happens to you: a monster takes its number from your Combat Rating, a potion heals you, a chest might hold treasure… or a mimic.']},
+  feats:{cs:[['Jedno číslo vládne všem','CR je tvoje zdraví i útok.'],['Vidíš jen kolem sebe','Každým krokem podzemí sílí.'],['Kombo','Poraz víc nepřátel za sebou a získej spoustu bodů a mincí.'],['Bossové','Každých 100 kroků Krysí král, Kyklop nebo Ebenový tkadlec.'],['Dílna','Mince ti zůstanou, mezi runy vylepšuješ hrdinu.'],['Offline','Krátké runy do autobusu, bez připojení.']],
+         en:[['One number rules them all','Your CR is both your health and your attack.'],['You only see what is near','Every move makes the dungeon stronger.'],['Combos','Slay monsters in a row to score big and earn coins.'],['Bosses','Every 100 steps: the Rat King, the Cyclops or the Ebon Weaver.'],['Workshop','Coins stay forever: upgrade your hero between runs.'],['Offline','Short runs, perfect for a bus ride.']]},
+  facts:{cs:[['Platforma','Android'],['Jazyky','čeština, angličtina'],['Cena','zdarma, reklamy za odměnu, nákup bez reklam'],['Věk','PEGI 7']],
+         en:[['Platform','Android'],['Languages','English, Czech'],['Price','free, rewarded ads, Remove Ads purchase'],['Age','PEGI 7']]}},
+ wk:{name:'Warring Kingdoms',game:true,color:'var(--mana)',art:'wk',saga:true,gallery:['warring-kingdoms-01-main-menu','warring-kingdoms-02-adventure-map','warring-kingdoms-03-battle','warring-kingdoms-04-town'],play:false,shots:'wide',
+  genre:{cs:'Tahová strategie · hexy · Android',en:'Turn-based strategy · hexes · Android'},
+  tagline:{cs:'Hrdinové, armády a města, která mění majitele. Strategie do telefonu, lehčí a rychlejší.',en:'Heroes, armies and towns that change hands. A lighter, faster strategy game for your phone.'},
+  status:{cs:'Ve vývoji',en:'In development'},
+  text:{cs:['Tahová fantasy strategie na šestiúhelníkové mapě. Vedete jednoho nebo dva hrdiny, prozkoumáváte ostrov, berete doly, bojujete se strážemi a dobýváte města. Dobyté město přijme barvu a frakci nového pána, takže se mapa během hry přebarvuje.','Celá hra je nakreslená z plochých geometrických tvarů: tvar jednotky ukazuje její roli, bílé znamení živel a barva majitele.'],
+        en:['A turn-based fantasy strategy game on a hex map. Lead one or two heroes, explore an island, take mines, fight guards and capture towns. A captured town takes on its new owner\'s colour and faction, so the map changes colour as you play.','The whole game is drawn from flat geometric shapes: a unit\'s outline shows its role, the white mark its element and the colour its owner.']},
+  feats:{cs:[['Čtyři království','Arenden, Popelaví, Severní království a Gravemoor, každé s vlastní magií.'],['Hra pro více hráčů','Proti počítači nebo hot seat na jednom telefonu, 2 až 4 hráči.'],['Kampaň','Příběhové mise ze světa The Ebon Threads.'],['Mlha války','Vidíte jen to, kam dohlédnou vaši hrdinové, města a strážní věže.'],['Počasí a Nebeské oltáře','Za Esenci vyberete zítřejší počasí pro celou mapu.'],['Rychlé partie','Hra na 10 až 40 minut, ovládání pro dotyk.']],
+         en:[['Four kingdoms','Arenden, the Ashen, the Northern Kingdom and Gravemoor, each with its own magic.'],['Multiplayer','Against the computer or hot seat on one phone, 2 to 4 players.'],['Campaign','Story missions from the world of The Ebon Threads.'],['Fog of war','You only see what your heroes, towns and watchtowers can see.'],['Weather and Sky Altars','Spend essence to choose tomorrow\'s weather for the whole map.'],['Quick games','10 to 40 minutes, built for touch.']]},
+  facts:{cs:[['Platforma','Android, na šířku'],['Jazyky','angličtina, čeština plánovaná'],['Cena','zdarma, volitelné reklamy za odměnu'],['Engine','Godot 4']],
+         en:[['Platform','Android, landscape'],['Languages','English, Czech planned'],['Price','free, optional rewarded ads'],['Engine','Godot 4']]}},
+ idle:{name:'Idle Kingdoms',game:true,color:'var(--essence)',art:'idle',saga:true,gallery:['idle-01-kingdom-home','idle-02-buildings','idle-03-ashen-raid','idle-04-gravenmoor-night'],play:false,shots:'tall',
+  genre:{cs:'Idle · budování říše · Android',en:'Idle · kingdom builder · Android'},
+  tagline:{cs:'Království, které roste i když zrovna nehrajete.',en:'A kingdom that keeps growing while you are away.'},
+  status:{cs:'Ve vývoji',en:'In development'},
+  text:{cs:['Klidná hra ze světa The Ebon Threads. Klepáním na scénu vybíráte daně, stavíte domy, pole a tvrz, sesíláte kouzla a za prestiž začínáte znovu silnější.','Každá frakce má vlastní energii (Mana, Zuřivost, Odvaha nebo Anima), kouzla a budovu říše. Roční období mění výnosy a každé království má v jedné sezóně výhodu.'],
+        en:['A relaxed game from the world of The Ebon Threads. Tap the scene to collect taxes, build houses, fields and a keep, cast spells and prestige to start again stronger.','Each faction has its own energy (Mana, Fury, Valor or Anima), spells and realm building. The seasons change your income, and every kingdom has one season that favours it.']},
+  feats:{cs:[['Frakce ze ságy','Každá hraje jinak, má svá kouzla a talenty.'],['Roční období','Jaro, léto, podzim a zima mění zlato, kámen i energii.'],['Specializace','Správcovna, Cvičiště nebo Observatoř mění pravidla hry.'],['Offline příjem','Po návratu čeká výdělek až za 8 hodin.'],['Kodex','Všechny mechaniky vysvětlené přímo ve hře.'],['Česky i anglicky','Přepínání jazyka v nastavení.']],
+         en:[['Factions from the saga','Each plays differently, with its own spells and talents.'],['Seasons','Spring, summer, autumn and winter change gold, stone and energy.'],['Specialisations','The Stewardry, the Training Ground or the Observatory change the rules.'],['Offline income','Up to 8 hours of earnings wait for you when you return.'],['Codex','Every mechanic explained in the game.'],['English and Czech','Switch the language in settings.']]},
+  facts:{cs:[['Platforma','Android'],['Jazyky','čeština, angličtina'],['Cena','zdarma, reklamy jen za odměnu'],['Engine','Godot 4']],
+         en:[['Platform','Android'],['Languages','Czech, English'],['Price','free, rewarded ads only'],['Engine','Godot 4']]}}
+};
+const ROUTES={darkstep:'darkstep','warring-kingdoms':'wk','idle-kingdoms':'idle'};
+const SLUG=Object.fromEntries(Object.entries(ROUTES).map(([s,k])=>[k,s]));
+const NEWS=[
+ {d:'2026-11-25',p:'darkstep',t:{cs:'Darkstep je venku!',en:'Darkstep is out!'},x:{cs:'Naše první hra ze světa The Ebon Threads je ode dneška ke stažení zdarma na Google Play. Kapesní karetní dungeon: táhni, bojuj, sbírej poklady a jdi stále hlouběji.',en:'Our first game from the world of The Ebon Threads is free on Google Play from today. A pocket dungeon of cards: swipe, fight, loot and dig ever deeper.'}},
+ {d:'2026-11-25',p:'idle',t:{cs:'Idle Kingdoms 0.7: vlci ze severu',en:'Idle Kingdoms 0.7: wolves from the north'},x:{cs:'Severní království dostává Vlčí smečku hned od začátku a Ságu dlouhé síně v talentech. Popelaví mají nový Žár podle počtu poddaných a ikony kouzel teď kouzla rovnou sesílají.',en:'The Northern Kingdom gets the Wolf Pack from the start and the Saga of the Long Hall in its talents. The Ashen now gain Heat by population, and spell icons cast their spells directly.'}},
+ {d:'2026-11-23',p:'idle',t:{cs:'Specializace jako budova',en:'Specialisations as buildings'},x:{cs:'Ve verzi 0.6 si postavíte Správcovnu, Cvičiště nebo Observatoř. Každá má pět stupňů a mění, jak se vaše říše vyvíjí. Prestiž ji zboří, takže můžete zkusit jinou.',en:'Version 0.6 lets you build a Stewardry, a Training Ground or an Observatory. Each has five tiers and changes how your realm grows. Prestige tears it down, so you can try another.'}},
+ {d:'2026-11-20',p:'wk',t:{cs:'Kampaň: Poslední lucerna',en:'Campaign: The Last Lantern'},x:{cs:'Čtvrtá mise kampaně vás pošle na cestu bez měst na tajnou radu koalice. Čeká vás démonská trhlina a lovec démonů Ettore Elemer.',en:'The fourth campaign mission sends you on a journey without towns to a secret coalition council. A demon rift and the demon hunter Ettore Elemer await.'}},
+ {d:'2026-11-18',p:'wk',t:{cs:'Hrady v novém',en:'New castle skins'},x:{cs:'V obchodě přibylo pět vzhledů hradů, každý s malým bonusem pro město, a čtyři legendární hrady podle historie království.',en:'The shop has five new castle skins, each with a small town bonus, and four legendary castles drawn from the kingdoms\' lore.'}},
+ {d:'2026-11-12',p:'wk',t:{cs:'Dva hrdinové na hráče',en:'Two heroes per player'},x:{cs:'Druhého hrdinu najmete ve městě s tvrzí na úrovni 2. Každý tah je teď volba mezi útokem a obranou měst.',en:'Hire a second hero in a town with a level 2 keep. Every turn is now a choice between attacking and defending your towns.'}},
+ {d:'2026-10-08',p:'darkstep',t:{cs:'Darkstep 1.0 v uzavřeném testu',en:'Darkstep 1.0 enters closed testing'},x:{cs:'První hra ze světa The Ebon Threads je hotová a míří na Google Play. Chcete testovat? Napište nám.',en:'The first game from the world of The Ebon Threads is finished and heading to Google Play. Want to test it? Write to us.'}}
+];
+
+const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>';
+const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>';
+let THEME='dark';try{if(localStorage.getItem('bds-theme')==='light')THEME='light'}catch(_){}
+function applyTheme(){document.documentElement.setAttribute('data-theme',THEME);const b=document.getElementById('theme');b.innerHTML=THEME==='dark'?SUN:MOON;b.title=THEME==='dark'?(LANG==='cs'?'Světlý režim':'Light mode'):(LANG==='cs'?'Tmavý režim':'Dark mode')}
+let LANG;
+try{LANG=localStorage.getItem('bds-lang')}catch(_){}
+if(LANG!=='cs'&&LANG!=='en')LANG=(navigator.language||'cs').toLowerCase().startsWith('cs')?'cs':'en';
+const T=o=>o==null?'':typeof o==='string'?o:(o[LANG]??o.cs);
+const U=k=>T(UI[k]);
+const fmt=d=>{const [y,m,dd]=d.split('-');return LANG==='cs'?`${+dd}. ${+m}. ${y}`:new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const PLAY=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 L19 12 L5 21Z" fill="currentColor"/></svg>`;
+const nm=k=>T(PROJ[k].name);
+const short=k=>nm(k);
+function chip(k){return `<a class="chip" href="#${SLUG[k]}"><i style="background:${PROJ[k].color}"></i>${short(k)}</a>`}
+function post(n,showChip=true){const p=PROJ[n.p];return `<article class="post"><time datetime="${n.d}">${fmt(n.d)}</time><div class="post-main">${showChip?chip(n.p):''}<h3>${T(n.t)}</h3><p>${T(n.x)}</p>${showChip?`<a class="more" href="#${SLUG[n.p]}">${U(p.game?'moreGame':'moreApp')} ${short(n.p)} →</a>`:''}</div></article>`}
+function tile(k){const p=PROJ[k];return `<a class="tile" href="#${SLUG[k]}">${ART[p.art]}<div class="tile-body"><b>${short(k)}</b><span>${T(p.status)}</span></div></a>`}
+const mail=()=>`<div class="mail"><code>${EMAIL}</code><button type="button" data-copy>${U('copy')}</button></div>`;
+
+function home(){return `
+<div class="wrap intro"><span class="eyebrow">Bobandy Dachshund Softies · BDS</span><h1>${U('heroH')}</h1><p class="muted">${U('heroP')}</p></div>
+<section><div class="wrap"><div class="sec-head"><h2>${U('projects')}</h2><a class="more" href="#projekty">${U('allProjects')}</a></div>
+<div class="tiles">${Object.keys(PROJ).map(tile).join('')}</div></div></section>
+<section style="padding-top:0"><div class="wrap home-cols"><div><div class="sec-head"><h2>${U('news')}</h2></div><div class="news">${NEWS.map(n=>post(n)).join('')}</div></div>
+<aside class="side"><div class="box"><span class="eyebrow">${U('testE')}</span><h3>${U('testH')}</h3><p>${U('testP')}</p>${mail()}</div>
+<div class="box"><span class="eyebrow">${U('sagaE')}</span><h3>The Ebon Threads</h3><p>${U('sagaP')}</p></div></aside></div></section>`}
+
+function projects(){const g=v=>Object.keys(PROJ).filter(x=>PROJ[x].game===v);return `
+<div class="wrap crumbs"><a href="#uvod">${U('home')}</a> / ${U('projects')}</div>
+<section style="padding-top:16px"><div class="wrap"><div class="sec-head"><h2>${U('sagaGames')}</h2></div><div class="tiles">${g(true).map(tile).join('')}</div></div></section>
+`}
+
+function project(k){const p=PROJ[k];const news=NEWS.filter(n=>n.p===k);
+ const btn=p.play?`<a class="btn" href="${p.play}" target="_blank" rel="noopener">${PLAY}${U('playNow')}</a>`
+   :`<span class="btn ghost" aria-disabled="true">${PLAY}${U('playSoon')}</span>`;
+ const shots=p.gallery?p.gallery.map((f,i)=>`<a class="shot img" href="shots/${f}.webp" target="_blank" rel="noopener"><img src="shots/${f}.webp" alt="${U('shot')} ${i+1}: ${p.name}" loading="lazy"></a>`).join(''):[1,2,3,4].map(i=>`<div class="shot">${U('shot')} ${i}</div>`).join('');
+ return `
+<div class="wrap crumbs"><a href="#uvod">${U('home')}</a> / <a href="#projekty">${U('projects')}</a> / ${short(k)}</div>
+<div class="wrap p-hero"><div><span class="eyebrow">${p.saga?'The Ebon Threads · ':''}${T(p.genre)}</span><h1>${nm(k)}</h1><p class="tagline">${T(p.tagline)}</p>
+${p.play?`<div class="badges">${btn}</div>`:''}<p class="status" style="margin-top:16px"><b style="background:${p.color}"></b>${T(p.status)}</p></div>${ART[p.hero||p.art]}</div>
+<section style="padding-top:8px"><div class="wrap p-cols"><div class="p-text"><h2>${U(p.game?'aboutGame':'aboutApp')}</h2>${T(p.text).map(t=>`<p>${t}</p>`).join('')}
+<ul class="feats">${T(p.feats).map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>
+<aside style="display:grid;gap:16px"><dl class="facts">${T(p.facts).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+<div class="box"><p>${U('privacy')}: <a href="#soukromi">${short(k)}</a></p><p>${U('bug')}</p>${mail()}</div></aside></div></section>
+${p.personal?'':`<section style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>${U('shots')}</h2></div><div class="shots ${p.shots==='wide'?'wide':''}">${shots}</div></div></section>`}
+${news.length?`<section style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>${U('newsFor')}: ${short(k)}</h2></div><div class="news">${news.map(n=>post(n,false)).join('')}</div></div></section>`:''}`}
+
+function about(){return `
+<div class="wrap crumbs"><a href="#uvod">${U('home')}</a> / ${U('about')}</div>
+<section style="padding-top:16px"><div class="wrap" style="display:grid;gap:24px"><div style="display:grid;gap:12px;max-width:65ch"><h2>${U('aboutH')}</h2><p class="muted">${U('aboutP')}</p></div>
+<div class="about"><div class="box"><span class="eyebrow">The Ebon Threads</span><h3>${U('husband')}</h3><p>${U('husbandP')}</p></div></div>
+<div class="box" style="max-width:520px"><span class="eyebrow">${U('contactE')}</span><h3>${U('contactH')}</h3><p>${U('contactP')}</p>${mail()}</div></div></section>`}
+
+const POLICY={
+cs:`<p class="muted">Poslední aktualizace: 26. listopadu 2026</p>
+<p>Tyto zásady platí pro všechny hry, které vydáváme pod názvem Bobandy Dachshund Softies (BDS): Darkstep, Warring Kingdoms a Idle Kingdoms. Warring Kingdoms a Idle Kingdoms jsou zatím ve vývoji a veřejně dostupné nejsou. Jsme dva nezávislí vývojáři, ne registrovaná firma. Kontakt: <b>${EMAIL}</b></p>
+<h3>1. Co ukládají naše hry</h3>
+<p>Nemáme uživatelské účty ani vlastní servery a sami od vás žádné osobní údaje nesbíráme. Herní postup, uložené hry a nastavení zůstávají <b>jen ve vašem zařízení</b>. Pokud máte zapnuté zálohování Androidu, může Android tato data zahrnout do zálohy ve vašem vlastním účtu Google. My je nikdy nedostáváme.</p>
+<h3>2. Reklamy (Google AdMob)</h3>
+<p>Hry zobrazují jen volitelné <b>reklamy s odměnou</b>, které si sami pustíte výměnou za herní bonus. Dodává je služba Google AdMob. Kvůli zobrazení a měření reklam může Google shromažďovat a zpracovávat:</p>
+<ul><li>reklamní ID zařízení,</li><li>IP adresu a z ní odvozenou přibližnou polohu,</li><li>informace o zařízení a aplikaci (model, verze systému, jazyk, verze aplikace),</li><li>interakce s reklamami a diagnostické údaje.</li></ul>
+<p>V Evropském hospodářském prostoru, Spojeném království a Švýcarsku se hra před zobrazením personalizovaných reklam zeptá na souhlas formulářem společnosti Google. V Darkstepu můžete volbu kdykoli změnit v Nastavení → Nastavení soukromí, u dalších her tam, kde to hra nabízí. Reklamní ID můžete také resetovat nebo smazat v nastavení Androidu (Nastavení → Google → Reklamy). Bez souhlasu se zobrazují jen nepersonalizované reklamy.</p>
+<p>Jak Google tyto údaje používá: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a><br>Zásady ochrany soukromí Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+<h3>3. Nákupy (Google Play)</h3>
+<p>Pokud hra nabízí nákup (například „Bez reklam“ v Darkstepu), zpracovává ho výhradně Google Play. Platební údaje nikdy nevidíme ani neukládáme. Hra se jen ptá Google Play, zda nákup proběhl, aby ho mohla obnovit.</p>
+<h3>4. Děti</h3>
+<p>Naše hry nejsou určeny dětem mladším 13 let a vědomě od nich neshromažďujeme osobní údaje.</p>
+<h3>5. Vaše práva</h3>
+<p>Protože sami žádné osobní údaje neuchováváme, nemáme co předat ani smazat. Data uložená v zařízení odstraníte odinstalováním aplikace. V Darkstepu také volbou Nastavení → Resetovat postup. K údajům, které zpracovává Google, viz zásady Google výše. S dotazy pište na ${EMAIL}.</p>
+<h3>6. Změny</h3>
+<p>Pokud se tyto zásady změní, novou verzi zveřejníme na této stránce s novým datem.</p>`,
+en:`<p class="muted">Last updated: 26 November 2026</p>
+<p>This policy covers all games we publish as Bobandy Dachshund Softies (BDS): Darkstep, Warring Kingdoms and Idle Kingdoms. Warring Kingdoms and Idle Kingdoms are still in development and not publicly available yet. We are two independent developers, not a registered company. Contact: <b>${EMAIL}</b></p>
+<h3>1. What our games store</h3>
+<p>We have no user accounts and no servers of our own, and we do not collect any personal data ourselves. Game progress, saved games and settings stay <b>only on your device</b>. If Android backup is turned on, Android may include this data in a backup to your own Google account. We never receive it.</p>
+<h3>2. Advertising (Google AdMob)</h3>
+<p>Our games only show optional <b>rewarded ads</b>, which you choose to watch for an in-game bonus. They are provided by Google AdMob. To show and measure ads, Google may collect and process:</p>
+<ul><li>your device's advertising ID,</li><li>your IP address and the approximate location derived from it,</li><li>device and app information (model, OS version, language, app version),</li><li>interactions with ads and diagnostic data.</li></ul>
+<p>In the European Economic Area, the United Kingdom and Switzerland, the game asks for your consent through Google's consent form before personalised ads are shown. In Darkstep you can change your choice at any time under Settings → Privacy Settings, and in our other games wherever the game offers it. You can also reset or delete your advertising ID in your Android settings (Settings → Google → Ads). Without consent, only non-personalised ads are shown.</p>
+<p>How Google uses this data: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a><br>Google Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+<h3>3. Purchases (Google Play)</h3>
+<p>If a game offers a purchase (such as "Remove Ads" in Darkstep), it is processed entirely by Google Play. We never see or store your payment details. The game only checks with Google Play whether the purchase was made, so it can be restored.</p>
+<h3>4. Children</h3>
+<p>Our games are not directed at children under 13, and we do not knowingly collect personal data from them.</p>
+<h3>5. Your rights</h3>
+<p>Since we keep no personal data ourselves, there is nothing for us to hand over or delete. You can remove data stored on your device by uninstalling the app. In Darkstep you can also use Settings → Reset Progress. For data processed by Google, see Google's policy above. For any questions, write to ${EMAIL}.</p>
+<h3>6. Changes</h3>
+<p>If this policy changes, we will publish the new version on this page with a new date.</p>`};
+function privacy(){return `
+<div class="wrap crumbs"><a href="#uvod">${U('home')}</a> / ${U('privacy')}</div>
+<section style="padding-top:16px"><div class="wrap"><article class="policy"><h2>${U('privacy')}</h2>${POLICY[LANG]}</article></div></section>`}
+
+const app=document.getElementById('app');
+function route(keepScroll){const h=location.hash.slice(1)||'uvod';const k=ROUTES[h];
+ document.documentElement.lang=LANG;
+ app.innerHTML=k?project(k):h==='projekty'?projects():h==='o-nas'?about():h==='soukromi'?privacy():home();
+ const lab={uvod:'news',projekty:'projects','o-nas':'about'};
+ document.querySelectorAll('#menu a[data-r]').forEach(a=>{a.textContent=U(lab[a.dataset.r]);const on=a.dataset.r===h||(k&&a.dataset.r==='projekty')||(a.dataset.r==='uvod'&&!k&&!['projekty','o-nas','soukromi'].includes(h));on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+ document.getElementById('foot-copy').innerHTML=U('copyright');
+ document.getElementById('foot-contact').textContent=U('contactE');
+ document.getElementById('foot-privacy').textContent=U('privacy');
+ applyTheme();
+ document.title=k?short(k)+' · BDSofties':'BDSofties';
+ if(!keepScroll)window.scrollTo(0,0)}
+addEventListener('hashchange',()=>route());route();
+document.addEventListener('click',async e=>{
+ if(e.target.closest('#theme')){THEME=THEME==='dark'?'light':'dark';try{localStorage.setItem('bds-theme',THEME)}catch(_){}applyTheme();return}
+ const l=e.target.closest('[data-lang]');if(l){LANG=l.dataset.lang;try{localStorage.setItem('bds-lang',LANG)}catch(_){}route(true);return}
+ const b=e.target.closest('[data-copy]');if(!b)return;const c=b.previousElementSibling;
+ try{await navigator.clipboard.writeText(c.textContent);b.textContent=U('copied')}catch(_){const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=U('selected')}});
+</script>
+
+</body>
+</html>
