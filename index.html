@@ -97,6 +97,13 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:col
 .chip:hover{border-color:var(--gold)}
 .more{font-weight:600;color:var(--gold);text-decoration:none;justify-self:start}
 .more:hover{text-decoration:underline}
+.pager{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
+.pager a,.pager span{min-width:38px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;text-align:center;text-decoration:none;color:var(--ink);font:500 .85rem/1.2 var(--f-mono)}
+.pager a:hover{border-color:var(--gold)}
+.pager [aria-current]{background:var(--gold);border-color:var(--gold);color:#1a1208}
+.pager .off{opacity:.4}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters [aria-current]{border-color:var(--gold);background:var(--raise)}
 @media (max-width:600px){.post{grid-template-columns:1fr;gap:8px}}
 .home-cols{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start}
 .side{display:grid;gap:16px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px)}
@@ -164,7 +171,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;margin-top:40px;color
       BDSofties
     </a>
     <nav aria-label="Hlavní menu"><ul id="menu">
-      <li><a href="#uvod" data-r="uvod">Novinky</a></li>
+      <li><a href="#novinky" data-r="novinky">Novinky</a></li>
       <li><a href="#projekty" data-r="projekty">Hry a aplikace</a></li>
       <li class="opt"><a href="#o-nas" data-r="o-nas">O nás</a></li>
       <li><div class="lang" role="group" aria-label="Jazyk / Language"><button type="button" data-lang="cs">CZ</button><button type="button" data-lang="en">EN</button></div></li>
@@ -182,6 +189,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;margin-top:40px;color
   </div>
 </footer>
 
+<script src="news.js"></script>
 <script>
 const ART={
 darkstep:`<div class="art pic"><img class="crop" style="object-position:50% 42%" src="shots/darkstep_02_run.webp" alt=""></div>`,
@@ -192,7 +200,7 @@ idle:`<div class="art pic"><img class="crop" style="object-position:50% 0" src="
 const EMAIL='bdsofties@gmail.com';
 /* Each text is {cs,en}. T() picks the current language. */
 const UI={
- news:{cs:'Novinky',en:'News'}, projects:{cs:'Hry',en:'Games'}, about:{cs:'O nás',en:'About us'},
+ news:{cs:'Novinky',en:'News'}, latest:{cs:'Poslední novinky',en:'Latest news'}, allNews:{cs:'Všechny novinky →',en:'All news →'}, allFilter:{cs:'Vše',en:'All'}, prev:{cs:'← Novější',en:'← Newer'}, next:{cs:'Starší →',en:'Older →'}, page:{cs:'Strana',en:'Page'}, noNews:{cs:'Zatím tu nejsou žádné novinky.',en:'No news here yet.'}, projects:{cs:'Hry',en:'Games'}, about:{cs:'O nás',en:'About us'},
  home:{cs:'Úvod',en:'Home'}, allProjects:{cs:'Všechny hry →',en:'All games →'},
  heroH:{cs:'Hry ze světa <span>The Ebon Threads</span>',en:'Games from the world of <span>The Ebon Threads</span>'},
  heroP:{cs:'Kapesní dungeon, tahová strategie a budování říše. Jeden svět, tři mobilní hry. Hry pro počítače plánujeme jako další krok.',en:'A pocket dungeon, a turn-based strategy game and a kingdom builder. One world, three mobile games. PC games are our next step.'},
@@ -251,22 +259,6 @@ const PROJ={
 };
 const ROUTES={darkstep:'darkstep','warring-kingdoms':'wk','idle-kingdoms':'idle'};
 const SLUG=Object.fromEntries(Object.entries(ROUTES).map(([s,k])=>[k,s]));
-const NEWS=[
- {d:'2026-11-28',p:'idle',t:{cs:'Idle Kingdoms: nastavení a přehlednější obrazovka',en:'Idle Kingdoms: settings and a cleaner screen'},x:{cs:'Vpravo nahoře přibylo ozubené kolo s nastavením: jazyk, vibrace, čísla při klepnutí a smazání postupu. Tlačítka kouzel ukazují přesná čísla efektu, popisy říší jsou stručné odrážky a název říše se v horní liště už neusekává.',en:'A new gear icon in the top right opens settings: language, vibration, tap numbers and resetting your progress. Spell buttons show the exact numbers of their effect, realm descriptions are short bullet points, and the realm name no longer gets cut off in the top bar.'}},
- {d:'2026-11-27',p:'darkstep',t:{cs:'Reklamy v Darkstepu dočasně nefungují',en:'Darkstep ads temporarily unavailable'},x:{cs:'Reklamy s odměnou se v Darkstepu teď nenačítají, takže bonusy za reklamu nejsou dostupné. Na nápravě pracujeme s AdMobem a dáme vědět, jakmile vše poběží.',en:'Rewarded ads in Darkstep are not loading right now, so ad bonuses are unavailable. We are working with AdMob on a fix and will let you know once everything works.'}},
- {d:'2026-11-27',p:'idle',t:{cs:'Idle Kingdoms 0.7.4: talenty za prestiž',en:'Idle Kingdoms 0.7.4: talents for prestige'},x:{cs:'Za každý delší běh získáte talentový bod. Esence odemyká další stupně stromů, ve druhém stupni čeká kouzlo a talenty jde kdykoli resetovat. Poddaní jsou teď vidět při práci: farmáři na polích, kameníci v lomu, rytíři na cestě.',en:'Every longer run earns a talent point. Essence unlocks further tiers of the trees, tier two holds a spell, and talents can be reset at any time. Your subjects are now shown at work: farmers in the fields, masons at the quarry, knights on the road.'}},
- {d:'2026-11-27',p:'idle',t:{cs:'Idle Kingdoms 0.7.2: Lom a Dar poddaných',en:'Idle Kingdoms 0.7.2: the Quarry and Gift of the Subjects'},x:{cs:'Nová budova Lom v pěti vzhledech dává Severu a Popelavým kámen za klepnutí, ostatním +6 % kamene. Dobrovolná reklama Dar poddaných přidá 30 sekund produkce, nejvýš jednou za 15 minut.',en:'The new Quarry building comes in five looks and gives the North and the Ashen stone per tap, everyone else +6% stone. The optional Gift of the Subjects ad adds 30 seconds of production, at most once every 15 minutes.'}},
- {d:'2026-11-26',p:'idle',t:{cs:'Idle Kingdoms 0.7.1',en:'Idle Kingdoms 0.7.1'},x:{cs:'Gravemoor samo klepne za každého nemrtvého, ne až po stovkách. Texty se vejdou do tlačítek a trvalé bonusy frakcí mají vlastní ukazatele.',en:'Gravemoor now taps once for every undead, not per hundred. Texts fit their buttons, and permanent faction bonuses have their own indicators.'}},
- {d:'2026-11-25',p:'darkstep',t:{cs:'Darkstep je venku!',en:'Darkstep is out!'},x:{cs:'Naše první hra ze světa The Ebon Threads je ode dneška ke stažení zdarma na Google Play ve verzi 1.2 s třídami. Kapesní karetní dungeon: táhni, bojuj, sbírej poklady a jdi stále hlouběji.',en:'Our first game from the world of The Ebon Threads is free on Google Play from today, in version 1.2 with classes. A pocket dungeon of cards: swipe, fight, loot and dig ever deeper.'}},
- {d:'2026-11-25',p:'idle',t:{cs:'Idle Kingdoms 0.7: vlci ze severu',en:'Idle Kingdoms 0.7: wolves from the north'},x:{cs:'Severní království dostává Vlčí smečku hned od začátku a Ságu dlouhé síně v talentech. Popelaví mají nový Žár podle počtu poddaných a ikony kouzel teď kouzla rovnou sesílají.',en:'The Northern Kingdom gets the Wolf Pack from the start and the Saga of the Long Hall in its talents. The Ashen now gain Heat by population, and spell icons cast their spells directly.'}},
- {d:'2026-11-23',p:'idle',t:{cs:'Specializace jako budova',en:'Specialisations as buildings'},x:{cs:'Ve verzi 0.6 si postavíte Správcovnu, Cvičiště nebo Observatoř. Každá má pět stupňů a mění, jak se vaše říše vyvíjí. Prestiž ji zboří, takže můžete zkusit jinou.',en:'Version 0.6 lets you build a Stewardry, a Training Ground or an Observatory. Each has five tiers and changes how your realm grows. Prestige tears it down, so you can try another.'}},
- {d:'2026-11-24',p:'darkstep',t:{cs:'Darkstep 1.3 v testování: Šťastná svatyně',en:'Darkstep 1.3 in testing: the Lucky Shrine'},x:{cs:'Připravujeme další aktualizaci, zatím v uzavřeném testu. Nová vzácná karta Šťastná svatyně: lektvar, mince nebo dobrovolný bonus na celý run. Truhly už nenabízejí reklamu a v Nastavení přibyl formulář pro zpětnou vazbu, chybu nebo nápad.',en:'Our next update is in closed testing. A rare new card, the Lucky Shrine: a potion, coins or an optional boon for the whole run. Chests no longer offer an ad, and Settings has a new form for feedback, bugs and ideas.'}},
- {d:'2026-11-20',p:'wk',t:{cs:'Kampaň: Poslední lucerna',en:'Campaign: The Last Lantern'},x:{cs:'Čtvrtá mise kampaně vás pošle na cestu bez měst na tajnou radu koalice. Čeká vás démonská trhlina a lovec démonů Ettore Elemer.',en:'The fourth campaign mission sends you on a journey without towns to a secret coalition council. A demon rift and the demon hunter Ettore Elemer await.'}},
- {d:'2026-11-18',p:'wk',t:{cs:'Hrady v novém',en:'New castle skins'},x:{cs:'V obchodě přibylo pět vzhledů hradů, každý s malým bonusem pro město, a čtyři legendární hrady podle historie království.',en:'The shop has five new castle skins, each with a small town bonus, and four legendary castles drawn from the kingdoms\' lore.'}},
- {d:'2026-11-12',p:'wk',t:{cs:'Dva hrdinové na hráče',en:'Two heroes per player'},x:{cs:'Druhého hrdinu najmete ve městě s tvrzí na úrovni 2. Každý tah je teď volba mezi útokem a obranou měst.',en:'Hire a second hero in a town with a level 2 keep. Every turn is now a choice between attacking and defending your towns.'}},
- {d:'2026-11-10',p:'darkstep',t:{cs:'Darkstep 1.2: třídy',en:'Darkstep 1.2: classes'},x:{cs:'Poražte Ebenového tkadlece a vyberte si třídu: Válečník (Zuřivost), Léčitelka (Mana) nebo Lovec (Soustředění), každá se třemi schopnostmi. Přibyla měna Vlákna, denní výzvy a vylepšení všech sezón kdykoli.',en:'Beat the Ebon Weaver and pick a class: Warrior (Rage), Healer (Mana) or Hunter (Focus), each with three skills. Also new: Threads currency, daily challenges and every season\'s upgrades at any time.'}},
- {d:'2026-10-08',p:'darkstep',t:{cs:'Darkstep 1.0 v uzavřeném testu',en:'Darkstep 1.0 enters closed testing'},x:{cs:'První hra ze světa The Ebon Threads je hotová a míří na Google Play. Chcete testovat? Napište nám.',en:'The first game from the world of The Ebon Threads is finished and heading to Google Play. Want to test it? Write to us.'}}
-];
 
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>';
 const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>';
@@ -278,6 +270,7 @@ if(LANG!=='cs'&&LANG!=='en')LANG=(navigator.language||'cs').toLowerCase().starts
 const T=o=>o==null?'':typeof o==='string'?o:(o[LANG]??o.cs);
 const U=k=>T(UI[k]);
 NEWS.sort((a,b)=>b.d.localeCompare(a.d));
+const HOME_N=3, PER_PAGE=10;
 const fmt=d=>{const [y,m,dd]=d.split('-');return LANG==='cs'?`${+dd}. ${+m}. ${y}`:new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
 const PLAY=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 L19 12 L5 21Z" fill="currentColor"/></svg>`;
 const nm=k=>T(PROJ[k].name);
@@ -291,7 +284,7 @@ function home(){return `
 <div class="wrap intro"><span class="eyebrow">Bobandy Dachshund Softies · BDS</span><h1>${U('heroH')}</h1><p class="muted">${U('heroP')}</p></div>
 <section><div class="wrap"><div class="sec-head"><h2>${U('projects')}</h2><a class="more" href="#projekty">${U('allProjects')}</a></div>
 <div class="tiles">${Object.keys(PROJ).map(tile).join('')}</div></div></section>
-<section style="padding-top:0"><div class="wrap home-cols"><div><div class="sec-head"><h2>${U('news')}</h2></div><div class="news">${NEWS.map(n=>post(n)).join('')}</div></div>
+<section style="padding-top:0"><div class="wrap home-cols"><div><div class="sec-head"><h2>${U('latest')}</h2><a class="more" href="#novinky">${U('allNews')}</a></div><div class="news">${NEWS.slice(0,HOME_N).map(n=>post(n)).join('')}</div><a class="more" style="display:inline-block;margin-top:18px" href="#novinky">${U('allNews')}</a></div>
 <aside class="side"><div class="box"><span class="eyebrow">${U('testE')}</span><h3>${U('testH')}</h3><p>${U('testP')}</p>${mail()}</div>
 <div class="box"><span class="eyebrow">${U('sagaE')}</span><h3>The Ebon Threads</h3><p>${U('sagaP')}</p></div></aside></div></section>`}
 
@@ -313,7 +306,20 @@ ${p.play?`<div class="badges">${btn}</div>`:''}<p class="status" style="margin-t
 <aside style="display:grid;gap:16px"><dl class="facts">${T(p.facts).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
 <div class="box"><p>${U('privacy')}: <a href="#soukromi">${short(k)}</a></p><p>${U('bug')}</p>${mail()}</div></aside></div></section>
 ${p.personal?'':`<section style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>${U('shots')}</h2></div><div class="shots ${p.shots==='wide'?'wide':''}">${shots}</div></div></section>`}
-${news.length?`<section style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>${U('newsFor')}: ${short(k)}</h2></div><div class="news">${news.map(n=>post(n,false)).join('')}</div></div></section>`:''}`}
+${news.length?`<section style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>${U('newsFor')}: ${short(k)}</h2>${news.length>HOME_N?`<a class="more" href="#novinky/${SLUG[k]}">${U('allNews')}</a>`:''}</div><div class="news">${news.slice(0,HOME_N).map(n=>post(n,false)).join('')}</div></div></section>`:''}`}
+
+/* Stránka novinek: #novinky, #novinky/2, #novinky/darkstep, #novinky/darkstep/2 */
+function newsPage(parts){let f=null,pg=1;for(const x of parts){if(ROUTES[x])f=ROUTES[x];else if(/^\d+$/.test(x))pg=+x}
+ const list=f?NEWS.filter(n=>n.p===f):NEWS;const pages=Math.max(1,Math.ceil(list.length/PER_PAGE));pg=Math.min(Math.max(1,pg),pages);
+ const base='#novinky'+(f?'/'+SLUG[f]:'');const href=n=>n===1?base:base+'/'+n;
+ const items=list.slice((pg-1)*PER_PAGE,pg*PER_PAGE);
+ const fl=`<nav class="filters" aria-label="${U('projects')}"><a class="chip" href="#novinky"${f?'':' aria-current="true"'}>${U('allFilter')}</a>${Object.keys(PROJ).map(k=>`<a class="chip" href="#novinky/${SLUG[k]}"${f===k?' aria-current="true"':''}><i style="background:${PROJ[k].color}"></i>${short(k)}</a>`).join('')}</nav>`;
+ let pager='';if(pages>1){const nums=[];for(let n=1;n<=pages;n++)nums.push(n===pg?`<span aria-current="page">${n}</span>`:`<a href="${href(n)}" aria-label="${U('page')} ${n}">${n}</a>`);
+  pager=`<nav class="pager" aria-label="${U('page')}">${pg>1?`<a href="${href(pg-1)}">${U('prev')}</a>`:`<span class="off">${U('prev')}</span>`}${nums.join('')}${pg<pages?`<a href="${href(pg+1)}">${U('next')}</a>`:`<span class="off">${U('next')}</span>`}</nav>`}
+ return `
+<div class="wrap crumbs"><a href="#uvod">${U('home')}</a> / ${U('news')}${pages>1?` · ${U('page')} ${pg}/${pages}`:''}</div>
+<section style="padding-top:16px"><div class="wrap" style="max-width:860px"><div class="sec-head"><h2>${U('news')}${f?': '+short(f):''}</h2></div>${fl}
+<div class="news">${items.length?items.map(n=>post(n,!f)).join(''):`<p class="muted">${U('noNews')}</p>`}</div>${pager}</div></section>`}
 
 function about(){return `
 <div class="wrap crumbs"><a href="#uvod">${U('home')}</a> / ${U('about')}</div>
@@ -361,17 +367,17 @@ function privacy(){return `
 <section style="padding-top:16px"><div class="wrap"><article class="policy"><h2>${U('privacy')}</h2>${POLICY[LANG]}</article></div></section>`}
 
 const app=document.getElementById('app');
-function route(keepScroll){const h=location.hash.slice(1)||'uvod';const k=ROUTES[h];
+function route(keepScroll){const full=location.hash.slice(1)||'uvod';const parts=full.split('/');const h=parts[0];const k=ROUTES[h];
  document.documentElement.lang=LANG;
- app.innerHTML=k?project(k):h==='projekty'?projects():h==='o-nas'?about():h==='soukromi'?privacy():home();
- const lab={uvod:'news',projekty:'projects','o-nas':'about'};
- document.querySelectorAll('#menu a[data-r]').forEach(a=>{a.textContent=U(lab[a.dataset.r]);const on=a.dataset.r===h||(k&&a.dataset.r==='projekty')||(a.dataset.r==='uvod'&&!k&&!['projekty','o-nas','soukromi'].includes(h));on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ app.innerHTML=k?project(k):h==='novinky'?newsPage(parts.slice(1)):h==='projekty'?projects():h==='o-nas'?about():h==='soukromi'?privacy():home();
+ const lab={novinky:'news',projekty:'projects','o-nas':'about'};
+ document.querySelectorAll('#menu a[data-r]').forEach(a=>{a.textContent=U(lab[a.dataset.r]);const on=a.dataset.r===h||(k&&a.dataset.r==='projekty')||false;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
  document.getElementById('foot-copy').innerHTML=U('copyright');
  document.getElementById('foot-contact').textContent=U('contactE');
  document.getElementById('foot-privacy').textContent=U('privacy');
  applyTheme();
- document.title=k?short(k)+' · BDSofties':'BDSofties';
+ document.title=k?short(k)+' · BDSofties':h==='novinky'?U('news')+' · BDSofties':'BDSofties';
  if(!keepScroll)window.scrollTo(0,0)}
 addEventListener('hashchange',()=>route());route();
 document.addEventListener('click',async e=>{
