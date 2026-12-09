@@ -66,19 +66,36 @@ func _setup(faction: String, night: bool) -> void:
 	g._recalc_mods()
 	g.structure_changed.emit()
 	g.changed.emit()
+	_skip_unlock_popups()
+
+
+## Mark every "New: ..." unlock popup that this setup would trigger as already seen,
+## and close one if it is open, so no popup covers the shot.
+func _skip_unlock_popups() -> void:
+	for u: Dictionary in Tutorial.UNLOCKS:
+		var key: String = main._unlock_key(u)
+		if key != "" and not Game.tips_seen.has(key):
+			Game.tips_seen.append(key)
+	if main._sheet.visible:
+		main._close_sheet()
 
 
 func _winter_time(night: bool) -> float:
+	# Day length changes with the season, so find a whole winter day (or night) phase
+	# and return a point 12 % into it: the sun or moon is up but not hidden behind the top bar.
 	var base := Time.get_unix_time_from_system()
-	var step := 60.0
-	for i in 200000:
+	var step := 30.0
+	var start := -1.0
+	var was_ok := true  # so a phase already running at base is skipped
+	for i in 400000:
 		var t := base + i * step
-		if Game.season_index_at(t) == _winter_index() and Game.is_day_at(t) != night:
-			# Move a little into the phase so the sun or moon is up in the sky.
-			var later := t + Balance.DAY_CYCLE_SEC * 0.12
-			if Game.season_index_at(later) == _winter_index() and Game.is_day_at(later) != night:
-				return later
-			return t
+		var ok := Game.season_index_at(t) == _winter_index() and Game.is_day_at(t) != night
+		if start < 0.0:
+			if ok and not was_ok:
+				start = t
+		elif not ok:
+			return start + (t - start) * 0.12
+		was_ok = ok
 	return base
 
 
