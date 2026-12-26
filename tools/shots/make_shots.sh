@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Renders the website screenshots straight from the game repos on GitHub.
-#   tools/shots/make_shots.sh [wk] [idle] [darkstep]   (no args = all three)
+#   tools/shots/make_shots.sh [wk] [idle] [darkstep] [rpg]   (no args = all four)
 # Needs: git, curl, unzip, xvfb-run, python3 with Pillow. Downloads Godot once into $SHOTS_CACHE.
 # Writes the final webp files into shots/ of this repo; raw PNGs stay in $SHOTS_CACHE/out/<game>.
 set -euo pipefail
@@ -11,7 +11,7 @@ CACHE="${SHOTS_CACHE:-/tmp/bds-shots}"
 GODOT_VERSION="${GODOT_VERSION:-4.7.2-stable}"
 OWNER="${SHOTS_OWNER:-bdsofties}"
 GAMES=("$@")
-[ ${#GAMES[@]} -eq 0 ] && GAMES=(wk idle darkstep)
+[ ${#GAMES[@]} -eq 0 ] && GAMES=(wk idle darkstep rpg)
 mkdir -p "$CACHE"
 
 GODOT="$CACHE/godot/Godot_v${GODOT_VERSION}_linux.x86_64"
@@ -88,7 +88,13 @@ PY
       run_godot "$dir" --rendering-driver opengl3 --rendering-method gl_compatibility \
         --resolution 1080x1920 --script res://_web_shots.gd -- "$out"
       ;;
-    *) echo "unknown game: $game (use wk, idle, darkstep)"; exit 1 ;;
+    rpg)
+      dir=$(checkout ebon-threads-rpg "${BRANCH_rpg:-main}")
+      cp "$HERE/rpg_shots.gd" "$dir/_web_shots.gd"
+      run_godot "$dir" --rendering-driver opengl3 --rendering-method gl_compatibility \
+        --resolution 1920x1080 --script res://_web_shots.gd -- "$out"
+      ;;
+    *) echo "unknown game: $game (use wk, idle, darkstep, rpg)"; exit 1 ;;
   esac
   python3 "$HERE/finish.py" "$game" "$out" "$SITE/shots"
 done
