@@ -69,7 +69,24 @@ func _main() -> void:
 	game._update_hud()
 	await _shot("run", 1.2)
 
-	# A boss next to the hero (depth 97).
+	# A boss next to the hero in the Shifting Halls (depth 97), as a Warrior sworn to Goldcrest.
+	game.queue_free()
+	await process_frame
+	gs.dungeon = 1
+	gs.player_class = "warrior"
+	gs.player_origin = "goldcrest"
+	for id in ["skill_brace", "skill_cleave", "skill_berserk"]:
+		ws.levels[id] = 3
+	game = _show("res://scenes/main.tscn")
+	await create_timer(0.6).timeout
+	logic = game.logic
+	_settle(game)
+	logic.next_shuffle = 101
+	logic.cr = 297
+	logic.score = 1240
+	logic.kit.resource = 10
+	logic.origin.meter = 8
+	game.diagonal_button.hide()  # the game shows this offer only before the first move
 	logic.turn = 97
 	var spot: Vector2i = logic.player_pos + (Vector2i.RIGHT if logic.player_pos.x < 4 else Vector2i.LEFT)
 	logic.grid[logic.idx(spot)] = logic.spawn_boss(1)
