@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Bobandy Dachshund Softies (BDS): mobilní hry ze světa The Ebon Threads. Darkstep, Warring Kingdoms, Idle Kingdoms.">
+<meta name="description" content="Bobandy Dachshund Softies (BDS): mobilní hry ze světa The Ebon Threads. Darkstep, Warring Kingdoms, Idle Kingdoms a připravované RPG.">
 <link rel="icon" href="img/icon.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>BDSofties</title>
@@ -195,6 +195,7 @@ darkstep:`<div class="art pic"><img class="crop" style="object-position:50% 42%"
 dsHero:`<div class="art pic" style="background:#2B1A44"><img class="cover" src="img/ds_feature.png" alt=""></div>`,
 wk:`<div class="art pic"><img class="crop" src="shots/warring-kingdoms-02-adventure-map.webp" alt=""></div>`,
 idle:`<div class="art pic"><img class="crop" style="object-position:50% 0" src="shots/idle-01-kingdom-home.webp" alt=""></div>`,
+rpg:`<div class="art pic"><img class="crop" src="shots/rpg-01-map.webp" alt=""></div>`,
 };
 const EMAIL='bdsofties@gmail.com';
 /* Each text is {cs,en}. T() picks the current language. */
@@ -202,10 +203,10 @@ const UI={
  news:{cs:'Novinky',en:'News'}, latest:{cs:'Poslední novinky',en:'Latest news'}, allNews:{cs:'Všechny novinky →',en:'All news →'}, allFilter:{cs:'Vše',en:'All'}, prev:{cs:'← Novější',en:'← Newer'}, next:{cs:'Starší →',en:'Older →'}, page:{cs:'Strana',en:'Page'}, noNews:{cs:'Zatím tu nejsou žádné novinky.',en:'No news here yet.'}, projects:{cs:'Hry',en:'Games'}, about:{cs:'O nás',en:'About us'},
  home:{cs:'Úvod',en:'Home'}, allProjects:{cs:'Všechny hry →',en:'All games →'},
  heroH:{cs:'Hry ze světa <span>The Ebon Threads</span>',en:'Games from the world of <span>The Ebon Threads</span>'},
- heroP:{cs:'Kapesní dungeon, tahová strategie a budování říše. Jeden svět, tři mobilní hry.',en:'A pocket dungeon, a turn-based strategy game and a kingdom builder. One world, three mobile games.'},
+ heroP:{cs:'Kapesní dungeon, tahová strategie, budování říše a RPG. Jeden svět, čtyři mobilní hry.',en:'A pocket dungeon, a turn-based strategy game, a kingdom builder and an RPG. One world, four mobile games.'},
  testE:{cs:'Zapojte se',en:'Get involved'}, testH:{cs:'Nápady a zpětná vazba',en:'Ideas and feedback'},
  testP:{cs:'Hrajete Darkstep nebo se těšíte na další hry? Napište nám, co vás baví a co ne.',en:'Playing Darkstep or looking forward to our next games? Tell us what you like and what you don\'t.'},
- sagaE:{cs:'Sága',en:'The saga'}, sagaP:{cs:'Arenden, Popelaví, Severní království a Gravemoor. Jeden svět, tři hry: dungeon, strategie a budování říše.',en:'Arenden, the Ashen, the Northern Kingdom and Gravemoor. One world, three games: a dungeon, a strategy game and a kingdom builder.'},
+ sagaE:{cs:'Sága',en:'The saga'}, sagaP:{cs:'Arenden, Popelaví, Severní království a Gravemoor. Jeden svět, čtyři hry: dungeon, strategie, budování říše a RPG.',en:'Arenden, the Ashen, the Northern Kingdom and Gravemoor. One world, four games: a dungeon, a strategy game, a kingdom builder and an RPG.'},
  sagaGames:{cs:'Hry ze ságy The Ebon Threads',en:'Games from The Ebon Threads saga'}, apps:{cs:'Aplikace',en:'Apps'},
  moreGame:{cs:'Více o hře',en:'More about'}, moreApp:{cs:'Více o aplikaci',en:'More about'},
  aboutGame:{cs:'O hře',en:'About the game'}, aboutApp:{cs:'O aplikaci',en:'About the app'},
@@ -253,9 +254,19 @@ const PROJ={
   feats:{cs:[['Frakce ze ságy','Každá hraje jinak, má svá kouzla a talenty.'],['Roční období','Jaro, léto, podzim a zima mění zlato, kámen i energii.'],['Specializace','Správcovna, Cvičiště nebo Observatoř mění pravidla hry.'],['Offline příjem','Po návratu čeká výdělek až za 8 hodin.'],['Kodex','Všechny mechaniky vysvětlené přímo ve hře.'],['Česky i anglicky','Přepínání jazyka v nastavení.']],
          en:[['Factions from the saga','Each plays differently, with its own spells and talents.'],['Seasons','Spring, summer, autumn and winter change gold, stone and energy.'],['Specialisations','The Stewardry, the Training Ground or the Observatory change the rules.'],['Offline income','Up to 8 hours of earnings wait for you when you return.'],['Codex','Every mechanic explained in the game.'],['English and Czech','Switch the language in settings.']]},
   facts:{cs:[['Platforma','Android'],['Jazyky','čeština, angličtina'],['Cena','zdarma, reklamy jen za odměnu'],['Engine','Godot 4']],
-         en:[['Platform','Android'],['Languages','Czech, English'],['Price','free, rewarded ads only'],['Engine','Godot 4']]}}
+         en:[['Platform','Android'],['Languages','Czech, English'],['Price','free, rewarded ads only'],['Engine','Godot 4']]}},
+ rpg:{name:{cs:'RPG (zatím bez názvu)',en:'Untitled RPG'},game:true,color:'var(--ember)',art:'rpg',saga:true,gallery:['rpg-01-map','rpg-02-village','rpg-03-duel','rpg-04-mountain-pass'],play:false,shots:'wide',
+  genre:{cs:'RPG · otevřený svět · Android',en:'RPG · open world · Android'},
+  tagline:{cs:'Utečenec ze Severu, vesnice za hranicí a království, které můžete projít křížem krážem.',en:'A fugitive from the North, a village behind the border and a kingdom to wander freely.'},
+  status:{cs:'Ve vývoji · prototyp',en:'In development · prototype'},
+  text:{cs:['Lovci čarodějnic vás na Severu zapsali do své knihy a vy jste nečekali na ráno. Za horským průsmykem začíná Arenden, kde vaše jméno nikdo nezná. V první kapitole hledáte útočiště ve vesnici Highmoor a lidi, kteří vás přijmou mezi sebe.','Svět je jedna velká mapa ze šestiúhelníků. Cestu nakreslíte prstem, s lidmi si promluvíte klepnutím a na každém políčku se dá něco objevit. Hra zatím nemá název a její obsah se ještě mění.'],
+        en:['In the North, the witch hunters wrote you into their book, and you did not wait for the morning. Behind the mountain pass begins Arenden, where nobody knows your name. In the first chapter you look for shelter in the village of Highmoor, and for people who will take you in.','The world is one large hex map. Draw your way with a finger, tap people to talk to them and find something to do on every hex. The game has no name yet, and its content is still changing.']},
+  feats:{cs:[['Vesnice, která roste','Pomáháte lidem z Highmooru, stavíte s nimi hradbu a oni si to pamatují.'],['Souboje na znamení','Sledujete, co soupeř chystá, a volíte výpad, kryt, úhyb nebo slovo.'],['Boj není nutný','Nepřátele jde i obejít, zastrašit nebo přemluvit.'],['Dovednosti a řemesla','Začínáte s řemeslem ze starého života, další se naučíte cestou.'],['Den, noc a roční období','Čas běží, počasí se mění a lesy znovu dorůstají.'],['Obchod','Vesnice a města levně prodávají, co vyrábějí, a dobře platí za to, co jim chybí.']],
+         en:[['A village that grows','Help the people of Highmoor, build a wall with them, and they will remember it.'],['Duels of signs','Watch what your foe is about to do, then strike, guard, dodge or speak.'],['No need to fight','Foes can also be avoided, scared off or talked round.'],['Skills and crafts','You start with a trade from your old life and learn others on the way.'],['Day, night and seasons','Time passes, the weather turns and the forests grow back.'],['Trade','Towns sell cheaply what they make and pay well for what they lack.']]},
+  facts:{cs:[['Platforma','Android, na šířku'],['Jazyky','zatím angličtina'],['Fáze','prototyp, hotová je první kapitola'],['Engine','Godot 4']],
+         en:[['Platform','Android, landscape'],['Languages','English for now'],['Stage','prototype, first chapter playable'],['Engine','Godot 4']]}}
 };
-const ROUTES={darkstep:'darkstep','warring-kingdoms':'wk','idle-kingdoms':'idle'};
+const ROUTES={darkstep:'darkstep','warring-kingdoms':'wk','idle-kingdoms':'idle',rpg:'rpg'};
 const SLUG=Object.fromEntries(Object.entries(ROUTES).map(([s,k])=>[k,s]));
 
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>';
@@ -294,7 +305,7 @@ function projects(){const g=v=>Object.keys(PROJ).filter(x=>PROJ[x].game===v);ret
 function project(k){const p=PROJ[k];const news=NEWS.filter(n=>n.p===k);
  const btn=p.play?`<a class="btn" href="${p.play}" target="_blank" rel="noopener">${PLAY}${U('playNow')}</a>`
    :`<span class="btn ghost" aria-disabled="true">${PLAY}${U('playSoon')}</span>`;
- const shots=p.gallery?p.gallery.map((f,i)=>`<a class="shot img" href="shots/${f}.webp" target="_blank" rel="noopener"><img src="shots/${f}.webp" alt="${U('shot')} ${i+1}: ${p.name}" loading="lazy"></a>`).join(''):[1,2,3,4].map(i=>`<div class="shot">${U('shot')} ${i}</div>`).join('');
+ const shots=p.gallery?p.gallery.map((f,i)=>`<a class="shot img" href="shots/${f}.webp" target="_blank" rel="noopener"><img src="shots/${f}.webp" alt="${U('shot')} ${i+1}: ${nm(k)}" loading="lazy"></a>`).join(''):[1,2,3,4].map(i=>`<div class="shot">${U('shot')} ${i}</div>`).join('');
  return `
 <div class="wrap crumbs"><a href="#uvod">${U('home')}</a> / <a href="#projekty">${U('projects')}</a> / ${short(k)}</div>
 <div class="wrap p-hero"><div><span class="eyebrow">${p.saga?'The Ebon Threads · ':''}${T(p.genre)}</span><h1>${nm(k)}</h1><p class="tagline">${T(p.tagline)}</p>
@@ -326,8 +337,8 @@ function about(){return `
 <div class="box" style="max-width:520px"><span class="eyebrow">${U('contactE')}</span><h3>${U('contactH')}</h3><p>${U('contactP')}</p>${mail()}</div></div></section>`}
 
 const POLICY={
-cs:`<p class="muted">Poslední aktualizace: 24. prosince 2026</p>
-<p>Tyto zásady platí pro všechny hry, které vydáváme pod názvem Bobandy Dachshund Softies (BDS): Darkstep, Warring Kingdoms a Idle Kingdoms. Warring Kingdoms a Idle Kingdoms jsou zatím ve vývoji a veřejně dostupné nejsou. Jsme dva nezávislí vývojáři, ne registrovaná firma. Kontakt: <b>${EMAIL}</b></p>
+cs:`<p class="muted">Poslední aktualizace: 26. prosince 2026</p>
+<p>Tyto zásady platí pro všechny hry, které vydáváme pod názvem Bobandy Dachshund Softies (BDS): Darkstep, Warring Kingdoms, Idle Kingdoms a RPG, které zatím nemá název. Všechny kromě Darkstepu jsou zatím ve vývoji a veřejně dostupné nejsou. Jsme dva nezávislí vývojáři, ne registrovaná firma. Kontakt: <b>${EMAIL}</b></p>
 <h3>1. Co ukládají naše hry</h3>
 <p>Nemáme uživatelské účty ani vlastní servery a sami od vás žádné osobní údaje nesbíráme (anonymní statistiky Darkstepu v bodě 4 nikoho neidentifikují). Herní postup, uložené hry a nastavení zůstávají <b>jen ve vašem zařízení</b>. Pokud máte zapnuté zálohování Androidu, může Android tato data zahrnout do zálohy ve vašem vlastním účtu Google. My je nikdy nedostáváme. Formulář zpětné vazby v Darkstepu (od verze 1.3) jen otevře vaši e-mailovou aplikaci; zprávu dostaneme, jen pokud ji sami odešlete.</p>
 <h3>2. Reklamy (Google AdMob)</h3>
@@ -347,8 +358,8 @@ cs:`<p class="muted">Poslední aktualizace: 24. prosince 2026</p>
 <p>Protože sami žádné osobní údaje neuchováváme (anonymní statistiky nejde s nikým spojit), nemáme co předat ani smazat. Data uložená v zařízení odstraníte odinstalováním aplikace. V Darkstepu také volbou Nastavení → Resetovat postup. K údajům, které zpracovává Google, viz zásady Google výše. S dotazy pište na ${EMAIL}.</p>
 <h3>7. Změny</h3>
 <p>Pokud se tyto zásady změní, novou verzi zveřejníme na této stránce s novým datem.</p>`,
-en:`<p class="muted">Last updated: 24 December 2026</p>
-<p>This policy covers all games we publish as Bobandy Dachshund Softies (BDS): Darkstep, Warring Kingdoms and Idle Kingdoms. Warring Kingdoms and Idle Kingdoms are still in development and not publicly available yet. We are two independent developers, not a registered company. Contact: <b>${EMAIL}</b></p>
+en:`<p class="muted">Last updated: 26 December 2026</p>
+<p>This policy covers all games we publish as Bobandy Dachshund Softies (BDS): Darkstep, Warring Kingdoms, Idle Kingdoms and an RPG that has no name yet. All except Darkstep are still in development and not publicly available yet. We are two independent developers, not a registered company. Contact: <b>${EMAIL}</b></p>
 <h3>1. What our games store</h3>
 <p>We have no user accounts and no servers of our own, and we do not collect any personal data ourselves (Darkstep's anonymous statistics in section 4 identify no one). Game progress, saved games and settings stay <b>only on your device</b>. If Android backup is turned on, Android may include this data in a backup to your own Google account. We never receive it. Darkstep's feedback form (from version 1.3) only opens your email app; we receive your message only if you send it yourself.</p>
 <h3>2. Advertising (Google AdMob)</h3>
