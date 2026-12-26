@@ -67,6 +67,7 @@ func _setup(faction: String, night: bool) -> void:
 	g.structure_changed.emit()
 	g.changed.emit()
 	_skip_unlock_popups()
+	await _sec(2.0)  # changing the kingdom plays a 1.6 s light sweep over the scene
 
 
 ## Mark every "New: ..." unlock popup that this setup would trigger as already seen,
@@ -132,10 +133,10 @@ func _go() -> void:
 	Lang._apply("en")
 	await _sec(1.0)
 	main = get_tree().current_scene
-	_setup("gold", false)
+	await _setup("gold", false)
 	main._show_tab("people")
 	await _shot("home")
-	_setup("ashen", true)
+	await _setup("ashen", true)
 	main._show_tab("spells")
 	await _scroll_to_event_spell()
 	await _shot("spells")
@@ -143,7 +144,7 @@ func _go() -> void:
 	await _shot("event_shop")
 	main._close_sheet()
 	await _sec(0.5)
-	_setup("graven", true)
+	await _setup("graven", true)
 	main._show_tab("people")
 	await _shot("night")
 	get_tree().quit()

@@ -1,12 +1,16 @@
 extends SceneTree
 ## Warring Kingdoms screenshots for the BDSofties website (landscape 1920x1080).
 ## Run through tools/shots/make_shots.sh wk (it copies this file into the game checkout).
-## Based on the game's tests/website_shots.gd. Saves menu, map, town and a series of
+## Based on the game's tests/website_shots.gd. Saves menu, map, town, event_map and a series of
 ## battle frames (battle_NN_kind.png); finish.py picks one.
 
 const Battle = preload("res://scripts/battle/battle.gd")
 const Hex = preload("res://scripts/battle/hex.gd")
 const Settings = preload("res://scripts/data/settings.gd")
+const Events = preload("res://scripts/event/events.gd")
+const NetClock = preload("res://scripts/event/net_clock.gd")
+## The monthly event shown on the map shot.
+const EVENT_MONTH := 6  # Silvermere
 
 var out_dir := "user://website"
 
@@ -68,6 +72,7 @@ func _go() -> void:
 	await _shot("town")
 	app.town_screen.closed.emit()
 	await _sec(0.3)
+	await _event_map(app)
 	var bs = app.battle_screen
 	ms.visible = false
 	bs.visible = true
@@ -88,6 +93,26 @@ func _go() -> void:
 				n += 1
 				break
 	quit()
+
+
+## A monthly event under way: the first two sections explored, the hero at the start.
+func _event_map(app) -> void:
+	var now := int(Time.get_unix_time_from_datetime_dict({"year": 2027, "month": EVENT_MONTH, "day": 9, "hour": 17, "minute": 40, "second": 0}))
+	NetClock.set_time(now)
+	var ev = Events.new_adventure(Events.def_for(now), now)
+	app.adv = ev
+	var ms = app.map_screen
+	for c in ev.map.sections:
+		if ev.map.sections[c] <= 2:
+			ev.reveal_for(ev.cur, c, 1)
+	ms.visible = true
+	ms.start(ev, true)
+	ms.hover_cell = ms.NO_CELL
+	ms._set_zoom(ms.default_zoom(), ms.VIEW_RECT.size / 2.0)
+	await _sec(3.0)  # the map tiles are redrawn over several frames
+	ms.center_on(ev.map.start + Vector2i(4, 5), false)  # after the wait: opening the map centers on the hero
+	await _sec(2.0)
+	await _shot("event_map")
 
 
 func _walk(ms, target: Vector2i) -> void:

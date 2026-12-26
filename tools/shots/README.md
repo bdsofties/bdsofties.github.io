@@ -17,9 +17,9 @@ Celý běh pro všechny hry trvá asi minutu a půl.
 | soubor | co dělá |
 |---|---|
 | `make_shots.sh` | stáhne Godot a hry, spustí skripty níže, zavolá `finish.py` |
-| `wk_shots.gd` | Warring Kingdoms: menu, mapa, město, série snímků bitvy (1920x1080) |
+| `wk_shots.gd` | Warring Kingdoms: menu, mapa (na web jde měsíční event, `EVENT_MONTH`), město, série snímků bitvy (1920x1080) |
 | `idle_shots.gd` | Idle Kingdoms: Goldcrest ve dne, eventové kouzlo (Popelaví v noci), eventový obchod, Gravenmoor v noci (1080x1920). Spouští se jako dočasný autoload v kopii hry. |
-| `darkstep_shots.gd` | Darkstep: menu, běh (hloubka 47, skutečné tahy), boss, výběr výhody (1080x1920) |
+| `darkstep_shots.gd` | Darkstep: menu, běh (hloubka 47, skutečné tahy), boss v Proměnlivých síních, výběr výhody (1080x1920) |
 | `finish.py` | vybere snímky, zmenší je (WK 720x405, ostatní 540x960) a uloží jako webp do `shots/` |
 
 Pravidla: anglické UI, karty v Darkstepu zůstávají skryté jako ve hře, žádné

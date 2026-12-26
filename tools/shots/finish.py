@@ -8,7 +8,7 @@ from PIL import Image
 SHOTS = {
     "wk": ((720, 405), [
         ("menu", "warring-kingdoms-01-main-menu"),
-        ("map", "warring-kingdoms-02-adventure-map"),
+        ("event_map", "warring-kingdoms-02-adventure-map"),
         ("battle", "warring-kingdoms-03-battle"),
         ("town", "warring-kingdoms-04-town"),
     ]),
@@ -25,8 +25,8 @@ SHOTS = {
         ("perk_choice", "darkstep_04_perk_choice"),
     ]),
 }
-# Warring Kingdoms saves a series of battle frames; this one has spell flames mid-cast.
-WK_BATTLE_PREFERRED = "battle_11_"
+# Warring Kingdoms saves a series of battle frames; this one has the Fire Fiends' hit and the burn.
+WK_BATTLE_PREFERRED = "battle_06_"
 
 
 def battle_frame(raw_dir):
