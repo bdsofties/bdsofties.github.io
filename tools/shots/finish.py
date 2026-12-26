@@ -28,7 +28,7 @@ SHOTS = {
         ("map", "rpg-01-map"),
         ("village", "rpg-02-village"),
         ("duel", "rpg-03-duel"),
-        ("pass", "rpg-04-mountain-pass"),
+        ("night", "rpg-04-night"),
     ]),
 }
 # Warring Kingdoms saves a series of battle frames; this one has the Fire Fiends' hit and the burn.

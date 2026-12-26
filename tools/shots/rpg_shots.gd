@@ -1,7 +1,7 @@
 extends SceneTree
 ## Screenshots of the RPG (repo ebon-threads-rpg) for the BDSofties website (landscape 1920x1080).
 ## Run through tools/shots/make_shots.sh rpg (it copies this file into the game checkout).
-## Plays chapter 1 with a clean save: the pass at night, the village, the map and a duel.
+## Chapter 1 with a clean save: the map by day and night, the village and a duel.
 
 const Main = preload("res://scenes/main.tscn")
 const Kit = preload("res://scripts/art/ui_kit.gd")
@@ -28,14 +28,8 @@ func _run() -> void:
 	await _wait(10)
 	_close()
 	m.state.hero = "Runa"
-	# The hero is already on the way over the pass, away from the hunters.
 	m.state.flags.intro = true
-	await _wait(5)
-	m._update_live()
-	m.town_view.tap(Vector2i(17, 5))
-	while m.town_view.walker.cell.x < 10 and m.window == null:
-		await process_frame
-	await _shot("pass")
+	m.chapter.steps = []  # no task text and no golden arrow: the shots tell nothing of the story
 	# Over the border, late morning of the first day.
 	m.state.flags.over_border = true
 	m.state.flags.in_village = true
@@ -46,6 +40,11 @@ func _run() -> void:
 	m._show_place()
 	await _quiet(90)
 	await _shot("map")
+	m.state.played = 14.5 * HOUR
+	m.world_view.place(m.world.kingdoms[0].people.filter(func(p): return p.id == "fisher")[0].cell + Vector2i(-1, 0))
+	await _quiet(90)
+	await _shot("night")
+	m.state.played = 2.5 * HOUR
 	m.enter_town(m.world.town("highmoor"), Vector2.UP)
 	await _quiet(90)
 	await _shot("village")
