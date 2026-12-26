@@ -24,6 +24,12 @@ SHOTS = {
         ("boss", "darkstep_03_boss"),
         ("perk_choice", "darkstep_04_perk_choice"),
     ]),
+    "rpg": ((720, 405), [
+        ("map", "rpg-01-map"),
+        ("village", "rpg-02-village"),
+        ("duel", "rpg-03-duel"),
+        ("pass", "rpg-04-mountain-pass"),
+    ]),
 }
 # Warring Kingdoms saves a series of battle frames; this one has the Fire Fiends' hit and the burn.
 WK_BATTLE_PREFERRED = "battle_06_"
