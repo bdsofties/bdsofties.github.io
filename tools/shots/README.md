@@ -20,7 +20,7 @@ Celý běh pro všechny hry trvá asi dvě minuty.
 | `wk_shots.gd` | Warring Kingdoms: menu, mapa (na web jde měsíční event, `EVENT_MONTH`), město, série snímků bitvy (1920x1080) |
 | `idle_shots.gd` | Idle Kingdoms: Goldcrest ve dne, eventové kouzlo (Popelaví v noci), eventový obchod, Gravenmoor v noci (1080x1920). Spouští se jako dočasný autoload v kopii hry. |
 | `darkstep_shots.gd` | Darkstep: menu, běh (hloubka 47, skutečné tahy), boss v Proměnlivých síních, výběr výhody (1080x1920) |
-| `rpg_shots.gd` | RPG (repozitář `ebon-threads-rpg`): mapa, vesnice, souboj, mapa v noci (1920x1080), bez textu úkolů, aby neprozrazovaly příběh |
+| `rpg_shots.gd` | RPG (repozitář `ebon-threads-rpg`): mapa ve dne, v noci a v zimě, vesnice, souboj (1920x1080), bez textu úkolů, aby neprozrazovaly příběh |
 | `finish.py` | vybere snímky, zmenší je (WK a RPG 720x405, ostatní 540x960) a uloží jako webp do `shots/` |
 
 Pravidla: anglické UI, karty v Darkstepu zůstávají skryté jako ve hře, žádné

@@ -1,10 +1,12 @@
 extends SceneTree
 ## Screenshots of the RPG (repo ebon-threads-rpg) for the BDSofties website (landscape 1920x1080).
 ## Run through tools/shots/make_shots.sh rpg (it copies this file into the game checkout).
-## Chapter 1 with a clean save: the map by day and night, the village and a duel.
+## Chapter 1 with a clean save: the map by day, by night and in winter, the village and a fight.
 
 const Main = preload("res://scenes/main.tscn")
 const Kit = preload("res://scripts/art/ui_kit.gd")
+const Weather = preload("res://scripts/core/weather.gd")
+const Stick = preload("res://scripts/ui/stick.gd")
 const HOUR := 300.0  # seconds of play in one hour of the game (scripts/core/daytime.gd)
 
 var out_dir := "user://website"
@@ -12,6 +14,11 @@ var m
 
 
 func _init() -> void:
+	seed(7)
+	# When the game's code has changed, a script error stops _run() for good: end instead of hanging.
+	create_timer(240.0).timeout.connect(func():
+		printerr("SCRIPT ERROR: rpg_shots.gd did not finish")
+		quit(1))
 	_run.call_deferred()
 
 
@@ -50,16 +57,63 @@ func _run() -> void:
 	await _shot("village")
 	m._town = null
 	m._show_place()
-	var wolf: Dictionary = m.world.kingdoms[0].people.filter(func(p): return p.id == "wolf_moor")[0]
-	m.world_view.place(wolf.cell + Vector2i(-1, 0))
+	m.state.played = _snowy_morning()
+	m.state.woods_hour = int(m.state.played / HOUR + 8.0)  # the forests need not catch up on three seasons
+	m.world_view.place(m.world.step_out(m.world.town("highmoor"), Vector2.LEFT))
+	await _quiet(120)
+	await _shot("winter")
+	m.state.played = 2.5 * HOUR
 	await _quiet(60)
-	m._duel(wolf.foe, wolf)
-	m.window.duel.move = "bite"
-	m.state.signs["wolf.bite"] = true
-	m.window._next_sign()
-	await _wait(40)
-	await _shot("duel")
+	await _fight()
 	quit()
+
+
+## Two wolves: one is about to bite (red ground), the hero strikes at it.
+func _fight() -> void:
+	for id in ["sword", "shield", "boots", "leather_gloves", "cloak"]:
+		m.state.add_item(id)
+	m.state.signs["red_ground"] = true  # no tutorial line
+	m._duel("wolf", {"with": ["wolf"]})
+	var w = m.window
+	var b = w.battle
+	await _wait(5)
+	w._start = 0.0
+	b.at = Vector2(318, 222)
+	w._cam = b.at
+	var near = b.foes[0]
+	var far = b.foes[1]
+	near.at = b.at + Vector2(66, -5)
+	far.at = b.at + Vector2(120, -62)
+	for f in [[near, "bite"], [far, "leap"]]:
+		var foe = f[0]
+		foe.move = foe.data.moves.filter(func(x): return x.pose == f[1])[0]
+		foe.angle = (b.at - foe.at).angle()
+		foe.face = -1.0
+		foe.hexes = b.area(foe.at, foe.r, foe.move, foe.angle)
+		foe.does = "wind"
+		foe.t = 0.0
+	while near.t < 0.3:
+		await process_frame
+	_hide_hint()
+	b.strike()
+	await _wait(2)
+	await _shot("fight")
+
+
+## The first winter morning on which it snows.
+func _snowy_morning() -> float:
+	for day in range(22, 28):
+		var t := (day * 24.0 + 2.6) * HOUR
+		if Weather.at(t) == "snow":
+			return t
+	return (22 * 24.0 + 2.0) * HOUR
+
+
+## The joystick's "Push to walk" goes away once it has been used for a while.
+func _hide_hint() -> void:
+	for c in m.find_children("*", "Control", true, false):
+		if c.get_script() == Stick:
+			c._used = 10.0
 
 
 func _close() -> void:
@@ -74,6 +128,7 @@ func _quiet(n: int) -> void:
 	await _wait(n)
 	_close()
 	m.hud._news_left = 0.0
+	_hide_hint()
 	await _wait(20)
 
 
